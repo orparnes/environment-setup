@@ -3,7 +3,7 @@
 .SYNOPSIS
 Installs developer software and applies selected settings.
 .EXAMPLE
-pwsh -NoProfile -File .\DevBox.ps1
+pwsh -NoProfile -File .\EnvironmentSetup.ps1
 #>
 [CmdletBinding()]
 param()
@@ -77,37 +77,6 @@ $gitPreferences = [ordered]@{
 $environmentVariables = [ordered]@{
     GOPATH = "$HOME\go"
 }
-$developerPaths = @(
-    "$HOME\.claude-cli\CurrentVersion",
-    "$env:APPDATA\agency\CurrentVersion",
-    "$HOME\.local\bin",
-    "$env:LOCALAPPDATA\Microsoft\WindowsApps",
-    "$HOME\.dotnet\tools",
-    "$env:LOCALAPPDATA\Microsoft\WinGet\Links",
-    "$env:LOCALAPPDATA\Programs\Microsoft VS Code\bin",
-    "$env:LOCALAPPDATA\Programs\Bicep CLI",
-    "$env:APPDATA\npm",
-    "$HOME\go\bin",
-    "$env:LOCALAPPDATA\cf",
-    "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\ORASProject.ORAS_Microsoft.Winget.Source_8wekyb3d8bbwe",
-    "$env:LOCALAPPDATA\PowerToys\DSCModules\",
-    "$env:LOCALAPPDATA\Programs\Azure Dev CLI\",
-    "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\GitHub.Copilot_Microsoft.Winget.Source_8wekyb3d8bbwe",
-    "$env:LOCALAPPDATA\Programs\ExifTool",
-    'C:\programs\ev2',
-    'C:\Programs\codeql',
-    "$env:ProgramFiles\Microsoft SDKs\Azure\CLI2\wbin",
-    "$env:ProgramFiles\nodejs\",
-    "$env:ProgramFiles\Go\bin",
-    "$env:ProgramFiles\dotnet\",
-    "$env:ProgramFiles\TortoiseGit\bin",
-    "$env:ProgramFiles\GitHub CLI\",
-    "$env:ProgramFiles\PuTTY\",
-    "$env:ProgramFiles\Git\cmd",
-    "$env:ProgramFiles\PowerShell\7\",
-    "$env:ProgramFiles\Docker\Docker\resources\bin"
-)
-
 function Merge-PowerToysPreferences([string] $Current) {
     $settings = ConvertFrom-Json -InputObject $Current -AsHashtable
     if ($settings -isnot [Collections.IDictionary]) {
@@ -416,24 +385,6 @@ function Set-Configuration {
         [Environment]::SetEnvironmentVariable($name, $environmentVariables[$name], 'User')
         Write-Host "Applied user environment variable: $name"
     }
-    $originalPath = [Environment]::GetEnvironmentVariable('Path', 'User')
-    $merged = [Collections.Generic.List[string]]::new()
-    foreach ($entry in ($originalPath -split ';')) { if ($entry) { $merged.Add($entry) } }
-    $machinePaths = @([Environment]::GetEnvironmentVariable('Path', 'Machine') -split ';')
-    foreach ($entry in $developerPaths) {
-        $path = [Environment]::ExpandEnvironmentVariables($entry).TrimEnd('\')
-        if (-not (Test-Path -LiteralPath $path -PathType Container)) {
-            Write-Warning "PATH directory missing; install/copy the tool and rerun setup: $path"
-            continue
-        }
-        $existingPaths = @($merged.ToArray()) + $machinePaths
-        if (-not @($existingPaths | Where-Object {
-            [Environment]::ExpandEnvironmentVariables($_).TrimEnd('\') -ieq $path
-        }).Count) { $merged.Add($path) }
-    }
-    [Environment]::SetEnvironmentVariable('Path', ($merged -join ';'), 'User')
-    Write-Host 'Updated user PATH without removing existing entries.'
-
     $code = Get-CodeCommand
     if (-not $code) { throw 'VS Code is unavailable after software setup; extension installation cannot continue.' }
     foreach ($extension in $extensions) {
