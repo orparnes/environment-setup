@@ -24,15 +24,15 @@ $packages = @(
     'Microsoft.PowerToys',
     'Microsoft.AzureCLI',
     'Microsoft.Azd',
-    'Microsoft.Bicep',
-    'Microsoft.Azure.StorageExplorer',
-    'Docker.DockerDesktop',
+    #'Microsoft.Bicep',
+    #'Microsoft.Azure.StorageExplorer',
+    #'Docker.DockerDesktop',
     'Microsoft.WSL',
     'OpenJS.NodeJS',
     'Python.Python',
     'Microsoft.DotNet.SDK.10',
-    'Microsoft.DotNet.SDK.8',
-    'Microsoft.DotNet.SDK.9',
+    #'Microsoft.DotNet.SDK.8',
+    #'Microsoft.DotNet.SDK.9',
     'Microsoft.NuGet',
     'Fork.Fork',
     'TortoiseGit.TortoiseGit',
@@ -41,34 +41,34 @@ $packages = @(
     'ORASProject.ORAS',
     'Google.Chrome',
     'Microsoft.Office',
-    'Microsoft.Teams',
+    #'Microsoft.Teams',
     'OliverBetz.ExifTool'
 )
 
 $extensions = @(
-    'anthropic.claude-code',
+    #'anthropic.claude-code',
     'bierner.markdown-mermaid',
     'clemenspeters.format-json',
     'codestream.codestream',
     'github.remotehub',
     'meezilla.json',
-    'ms-azuretools.vscode-azure-github-copilot',
-    'ms-azuretools.vscode-azure-mcp-server',
-    'ms-azuretools.vscode-azureresourcegroups',
-    'ms-azuretools.vscode-bicep',
-    'ms-azuretools.vscode-containers',
-    'ms-dotnettools.csdevkit',
-    'ms-dotnettools.csharp',
+    #'ms-azuretools.vscode-azure-github-copilot',
+    #'ms-azuretools.vscode-azure-mcp-server',
+    #'ms-azuretools.vscode-azureresourcegroups',
+    #'ms-azuretools.vscode-bicep',
+    #'ms-azuretools.vscode-containers',
+    #'ms-dotnettools.csdevkit',
+    #'ms-dotnettools.csharp',
     'ms-dotnettools.vscode-dotnet-runtime',
-    'ms-vscode-remote.remote-containers',
-    'ms-vscode.azure-repos',
-    'ms-vscode.remote-repositories',
-    'ms-windows-ai-studio.windows-ai-studio',
+    #'ms-vscode-remote.remote-containers',
+    #'ms-vscode.azure-repos',
+    #'ms-vscode.remote-repositories',
+    #'ms-windows-ai-studio.windows-ai-studio',
     'parthr2031.colorful-comments',
     'richardzampieriprog.csharp-snippet-productivity',
     'rooveterinaryinc.roo-cline',
-    'saoudrizwan.claude-dev',
-    'teamsdevapp.vscode-ai-foundry'
+    #'saoudrizwan.claude-dev',
+    #'teamsdevapp.vscode-ai-foundry'
 )
 $gitPreferences = [ordered]@{
     'core.longpaths' = 'true'
@@ -185,11 +185,11 @@ function Initialize-Setup {
         elseif ($_ -eq 'Python.Python') { $pythonPackage }
         else { $_ }
     })
-    if (-not (Get-Command tar -ErrorAction SilentlyContinue)) { throw 'Windows tar is required for the CodeQL bundle.' }
-    foreach ($path in @('C:\Programs', 'C:\Programs\codeql')) {
-        if (Test-Path -LiteralPath $path -PathType Leaf) { throw "Portable installation destination is a file: $path" }
-    }
-    $portableSources['CodeQL'] = Get-CodeQLSource
+    #if (-not (Get-Command tar -ErrorAction SilentlyContinue)) { throw 'Windows tar is required for the CodeQL bundle.' }
+    #foreach ($path in @('C:\Programs', 'C:\Programs\codeql')) {
+    #    if (Test-Path -LiteralPath $path -PathType Leaf) { throw "Portable installation destination is a file: $path" }
+    #}
+    #$portableSources['CodeQL'] = Get-CodeQLSource
 }
 
 function Add-ToolPath([string] $Directory) {
